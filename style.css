@@ -1,0 +1,248 @@
+/* Meaningless Software sites: "Simply Bold", the tokens and rules of meaningless.industries
+   (industries-site/style.css, copied; keep them in step). The additions at the end are the
+   software sites' own: one accent per site, plain lists, a callout, the framed app squares.
+   Original header follows. */
+/* meaningless.industries: "Simply Bold" (Connor's style guide, 2026-12-06).
+   Warm paper and near-black ink, reversed for a deliberate change of section. Archivo Black for
+   large statements, Archivo for everything else. A closed square with an empty center is the
+   mark. Left-aligned on one common margin; one dominant element per section; the motto and the
+   space around it carry the joke, while navigation and functional copy stay plain. */
+:root {
+  color-scheme: light;
+  --paper: #f5f3eb;
+  --ink: #161614;
+  --margin: clamp(1.25rem, 5vw, 6rem);
+  --display: "Archivo Black", "Arial Black", Arial, sans-serif;
+  --body: "Archivo", Arial, sans-serif;
+  --measure: 62ch;
+  --accent: var(--ink); /* a site with an accent of its own sets this once */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.skip { position: absolute; left: -999px; top: .75rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; }
+.skip:focus { left: var(--margin); }
+
+/* Header: compact uppercase wordmark opposite plain navigation, one rule beneath. */
+header.site {
+  display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
+  /* Sticky (Connor, 2026-12-06): the header stays at the top while the page scrolls under it, on
+     every page of every site. Full width so nothing shows beside it; the rule keeps to the margin. */
+  position: sticky; top: 0; z-index: 20;
+  margin: 0; padding: 1.5rem var(--margin);
+  background: linear-gradient(currentColor, currentColor) var(--margin) 100% / calc(100% - 2 * var(--margin)) 1px no-repeat, var(--paper);
+}
+.wordmark { font-weight: 800; text-transform: uppercase; line-height: .97; letter-spacing: -.025em; text-decoration: none; font-size: 1.05rem; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+nav a { font-weight: 600; text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { text-decoration: underline; }
+
+/* The poster: the mark, then a large gap, then the motto. */
+.poster { padding: 0 var(--margin) clamp(3rem, 7vw, 6rem); }
+.mark {
+  width: clamp(5rem, 16vw, 14rem); aspect-ratio: 1; border: clamp(.65rem, 1.7vw, 1.5rem) solid;
+  margin: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 10vw, 10rem) auto;
+}
+
+h1, h2 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.075em; }
+h1 { font-size: clamp(2.6rem, 9.2vw, 11rem); line-height: .92; }
+.band h1 { font-size: clamp(2.6rem, 8vw, 8rem); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+h2 { font-size: clamp(2.4rem, 6vw, 6.5rem); line-height: .97; }
+h2.section-title { font-size: clamp(1.6rem, 3.2vw, 2.6rem); letter-spacing: -.045em; line-height: 1; margin: clamp(2.25rem, 5vw, 3.5rem) 0 1rem; }
+.band > h2.section-title:first-child { margin-top: 0; }
+
+/* Bands: paper by default, ink to reverse. */
+.band { padding: clamp(3rem, 8vw, 7rem) var(--margin); }
+.band.ink { background: var(--ink); color: var(--paper); }
+.band + .band:not(.ink) { padding-top: clamp(3rem, 8vw, 7rem); }
+.band:not(.ink) + .band:not(.ink) { border-top: 1px solid; margin: 0 var(--margin); padding-left: 0; padding-right: 0; }
+p { margin: 0 0 1rem; max-width: var(--measure); }
+.lede { font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.45; max-width: 36ch; }
+.statement { font-size: clamp(1.2rem, 2.2vw, 1.65rem); line-height: 1.4; font-weight: 600; max-width: 40ch; letter-spacing: -.01em; }
+.closing { font-family: var(--display); font-size: clamp(1.8rem, 4.2vw, 3.6rem); line-height: 1.02; letter-spacing: -.055em; max-width: 22ch; margin: 0; }
+.note { font-size: .95rem; opacity: .75; }
+.split { display: grid; gap: 2rem; align-items: end; }
+.split .lede, .split p:last-child { margin-bottom: 0; }
+@media (min-width: 48rem) { .split { grid-template-columns: 1.35fr 1fr; } }
+
+/* A plain text link that reads as the section's one action. */
+.go { font-weight: 800; text-decoration: none; border-bottom: 2px solid; padding-bottom: 2px; }
+.go:hover { border-bottom-width: 4px; }
+
+/* Status: the mark again, small. Filled when working, open when not. */
+.status { font-size: .9rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.status::before { content: ""; display: inline-block; width: .7em; height: .7em; border: 2px solid currentColor; margin-right: .5em; vertical-align: -.05em; }
+.status.on::before { background: currentColor; }
+
+/* Divisions ledger on the home page. */
+.ledger { margin: 0; border-top: 1px solid; }
+.ledger > div { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid; }
+.ledger dt { font-weight: 800; font-size: clamp(1.25rem, 2.4vw, 1.75rem); letter-spacing: -.03em; line-height: 1.15; }
+.ledger dt a { text-decoration: none; }
+.ledger dt a:hover { text-decoration: underline; }
+.ledger dd { margin: 0; }
+.ledger .what { grid-column: 1 / -1; max-width: var(--measure); }
+
+.division h2 { margin: .75rem 0 1.5rem; }
+.division .motto { font-weight: 800; font-size: clamp(1.15rem, 2vw, 1.45rem); letter-spacing: -.02em; }
+
+.findings { margin: 0 0 1.5rem; padding: 0; list-style: none; max-width: 48ch; }
+.findings li { font-weight: 800; font-size: clamp(1.2rem, 2.4vw, 1.75rem); letter-spacing: -.03em; line-height: 1.2; padding: .7rem 0; border-bottom: 1px solid; }
+.findings li:first-child { border-top: 1px solid; }
+
+.principles { margin: 0; display: grid; gap: 0 3rem; }
+@media (min-width: 48rem) { .principles { grid-template-columns: 1fr 1fr; } }
+.principles > div { padding: 1.25rem 0; border-top: 1px solid; }
+.principles dt { font-weight: 800; font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: -.03em; line-height: 1.15; margin-bottom: .4rem; }
+.principles dd { margin: 0; max-width: 44ch; }
+
+.risks { width: 100%; border-collapse: collapse; }
+.risks th, .risks td { text-align: left; vertical-align: top; padding: .9rem 1.25rem .9rem 0; border-bottom: 1px solid; }
+.risks thead th { font-weight: 600; font-size: .9rem; }
+.risks tbody th { font-weight: 800; letter-spacing: -.02em; }
+.risks td:nth-child(2) { font-weight: 600; white-space: nowrap; }
+@media (max-width: 40rem) {
+  .risks thead { display: none; }
+  .risks tr { display: block; padding: .8rem 0; border-bottom: 1px solid; }
+  .risks th, .risks td { display: block; border: 0; padding: .1rem 0; }
+}
+
+.archive { list-style: none; padding: 0; margin: 0; border-top: 1px solid; }
+.archive li { display: grid; grid-template-columns: auto 1fr auto; gap: .35rem 1.5rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid; }
+.archive .ref { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.archive .title { font-weight: 800; font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: -.03em; line-height: 1.2; }
+@media (max-width: 40rem) { .archive li { grid-template-columns: 1fr; } }
+.archive a.title { text-decoration: none; }
+.archive a.title:hover { text-decoration: underline; }
+
+/* The institution's pages (2026-12-09: /archives/, /directory/, /standards/; scripts/build-institution.py). */
+.eyebrow { font-size: .9rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 1rem; }
+.eyebrow a { text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; }
+.records li[hidden], .filters[hidden], .count[hidden] { display: none; }
+.records .meta, .records .summary { grid-column: 1 / -1; }
+.records .meta { font-size: .9rem; font-weight: 600; }
+.records .summary { max-width: var(--measure); }
+@media (min-width: 40rem) { .records .meta, .records .summary { grid-column: 2 / -1; } }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem 1.5rem; margin: 0 0 1.5rem; }
+.filters .field { display: grid; gap: .35rem; font-weight: 600; font-size: .9rem; }
+.filters input, .filters select { font: inherit; font-weight: 400; font-size: 1rem; color: inherit; background: transparent; border: 1px solid; border-radius: 0; padding: .55rem .65rem; min-width: 0; }
+.filters input:focus-visible, .filters select:focus-visible { outline: 2px solid; outline-offset: 2px; }
+.count { font-weight: 600; margin: 0 0 1rem; }
+.risks.criteria td:nth-child(2), .risks.directory td:nth-child(2) { white-space: normal; font-weight: 400; max-width: var(--measure); }
+.risks.criteria tbody th, .risks.directory tbody th { min-width: 9rem; }
+.standard .ref { display: block; font-size: .9rem; font-weight: 600; letter-spacing: .02em; margin-bottom: .25rem; }
+.ledger.meta > div { padding: .7rem 0; }
+.ledger.meta dt { font-size: .95rem; font-weight: 600; letter-spacing: 0; }
+.ledger.meta .what { grid-column: auto; }
+.record > p:not(.eyebrow):not(:last-child) { max-width: var(--measure); }
+.record .ledger.meta { margin-bottom: 2rem; }
+.record h1 { font-size: clamp(1.75rem, 6vw, 5.5rem); }   /* record titles are long: "Institutional" fits a phone */
+
+/* Something only Connor can fill in yet: visible, never hidden. */
+.todo { border: 1px dashed; padding: 0 .35em; }
+
+footer.site { margin: 0 var(--margin); padding: 1.5rem 0 2.5rem; border-top: 1px solid; font-size: .95rem; }
+footer.site p { margin: 0 0 .4rem; }
+footer.site .links a { margin-right: 1.25rem; font-weight: 600; }
+.band.ink + footer.site, .poster + footer.site { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+/* The family: the parent's square stays empty; each app fills it with its icon's artwork, edge to edge:
+   the square is the app's frame, in place of the rounded tile of a desktop icon. The same square
+   frames the icon on every app's own site, so the mark carries from parent to child. */
+.family-lede { margin-top: 1.5rem; }
+.family { list-style: none; padding: 0; margin: clamp(2rem, 5vw, 3.5rem) 0 clamp(2rem, 5vw, 3rem); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 40%), 1fr)); gap: 2.25rem 1.75rem; max-width: 64rem; }
+.family a { display: block; text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; }
+.family a:hover, .family a:focus-visible { text-decoration: underline; }
+.sq { display: grid; place-items: center; aspect-ratio: 1; border: clamp(.45rem, 1vw, .7rem) solid; margin-bottom: .8rem; }
+.sq img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* The mark set beside its motto ("Empty with possibility."), not as a page's poster. */
+.mark-inline { margin: 0; width: clamp(6rem, 18vw, 12rem); }
+
+/* No orphans (Connor, 2026-12-06): a word never sits alone on the last line of a paragraph, list
+   item, caption, cell or heading. text-wrap: pretty for running text, balance for headings;
+   no-orphans.js binds the last two words in every browser; pretty alone still leaves some. */
+p, li, dd, dt, figcaption, blockquote, td, th, label, .lede, .statement, .note, .tagline, .motto { text-wrap: pretty; }
+h1, h2, h3, h4, .closing { text-wrap: balance; }
+/* Codes, prices, dates and versions never split across lines: MI-BC-2026.01, $29.99, macOS 14. */
+.nobr { white-space: nowrap; }
+/* Two-word names in a ledger never break around a status on a phone: the status drops below. */
+@media (max-width: 40rem) { .ledger > div { grid-template-columns: 1fr; } }
+
+/* Ideas (Connor, 2026-12-09: people leave the ideas they'd love us to make, research or consult on). Square edges;
+   each choice is the mark, open until it's picked, then filled. Works on paper and in ink bands (currentColor). */
+:root { --ideas: 1; }
+.ideas { display: grid; gap: 1.75rem; max-width: 44rem; margin-top: clamp(1.5rem, 4vw, 2.5rem); position: relative; }
+.ideas fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ideas legend, .ideas .field { display: block; font-weight: 800; margin: 0 0 .6rem; padding: 0; }
+.ideas .hint { display: block; font-weight: 400; font-size: .95rem; opacity: .75; margin-top: .15rem; }
+.ideas .kinds { display: grid; gap: .5rem; }
+@media (min-width: 40rem) { .ideas .kinds { grid-template-columns: 1fr 1fr; } }
+.ideas .kinds label { display: flex; gap: .8rem; align-items: flex-start; border: 2px solid; padding: .8rem .9rem; cursor: pointer; line-height: 1.35; }
+.ideas .kinds label:has(:checked) { box-shadow: inset 0 0 0 2px currentColor; }
+.ideas .kinds small { display: block; font-size: .9rem; opacity: .75; }
+.ideas .kinds input { appearance: none; -webkit-appearance: none; flex: none; width: 1.1rem; height: 1.1rem; margin: .15rem 0 0; border: .28rem solid; border-radius: 0; background: transparent; color: inherit; }
+.ideas .kinds input:checked { background: currentColor; }
+.ideas input[type="text"], .ideas input[type="email"], .ideas textarea {
+  display: block; width: 100%; font: inherit; color: inherit; background: transparent; border: 2px solid; border-radius: 0; padding: .75rem .85rem;
+}
+.ideas textarea { min-height: 10rem; resize: vertical; }
+.ideas ::placeholder { color: inherit; opacity: .5; }
+.ideas .pair { display: grid; gap: 1.75rem; }
+@media (min-width: 40rem) { .ideas .pair { grid-template-columns: 1fr 1fr; } }
+.ideas button { justify-self: start; font: 800 1.05rem/1 var(--body); color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 0; padding: 1rem 1.4rem; cursor: pointer; }
+.band.ink .ideas button { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+.ideas button:hover { text-decoration: underline; text-underline-offset: .22em; }
+.ideas button[disabled] { opacity: .55; cursor: progress; }
+.ideas .said { font-weight: 600; margin: 0; min-height: 1.55em; }
+.ideas .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.ideas .fine { font-size: .95rem; opacity: .75; margin: 0; }
+.split .ask .lede { margin-bottom: 1.25rem; }
+
+/* ---- Software sites ---- */
+.mark { display: grid; place-items: center; }
+.mark img, .sq img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.family .what { font-size: .92rem; line-height: 1.4; margin: .35rem 0 0; }
+.family .where { display: block; font-size: .85rem; font-weight: 600; margin-top: .2rem; }
+.family .price { display: block; font-size: .95rem; font-weight: 800; margin-top: .15rem; font-variant-numeric: tabular-nums; }
+.family a:focus-visible { outline: 3px solid; outline-offset: 4px; }
+.band.accent { background: var(--accent); color: var(--paper); }
+.list { max-width: var(--measure); margin: 0 0 1rem; padding-left: 1.25em; }
+.list li { margin: .4rem 0; }
+.callout { border: 2px solid; padding: 1.25rem 1.5rem; max-width: var(--measure); margin: 0 0 2rem; }
+.callout p:last-child { margin-bottom: 0; }
+code { font: .92em ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+.ledger .where { font-size: .9rem; font-weight: 600; text-align: right; }
+.band > h1 + .note { margin-top: -1rem; margin-bottom: 2rem; }
+h1, h2 { overflow-wrap: break-word; }
+/* An app's own site: its name is the statement, bigger than a sentence would be. */
+.poster h1.name { font-size: clamp(4.5rem, 19vw, 15rem); line-height: .88; }
+.poster .statement { margin: clamp(1rem, 2.5vw, 2rem) 0 0; }
+/* The accent band reverses like ink: full bleed, and the band after it starts clean. */
+.band.accent + .band:not(.ink) { border-top: 0; margin: 0; padding-left: var(--margin); padding-right: var(--margin); }
+/* ...and an accent band after a paper band keeps its own full bleed and padding (Keyhole's page). */
+.band:not(.ink) + .band.accent { border-top: 0; margin: 0; padding-left: var(--margin); padding-right: var(--margin); }
+.split .lede + p { margin-top: 1.25rem; }
+.ledger > div:last-child { border-bottom: 0; }
+footer.site .links a { display: inline-block; white-space: nowrap; }
+/* The licence pages' forms (/thanks/, /redeem/ on meaningless.software, 2026-12-09). */
+.form { max-width: 32rem; margin: 0 0 2rem; }
+.form label { display: block; font-weight: 600; margin: 1.25rem 0 .35rem; }
+.form input, .form select { box-sizing: border-box; width: 100%; font: inherit; color: var(--ink); background: var(--paper);
+  border: 2px solid var(--ink); border-radius: 0; padding: .6rem .75rem; }
+.form .hint { font-size: .9rem; margin: .35rem 0 0; }
+.form button, .copy { font: 800 1rem/1 var(--body); color: var(--paper); background: var(--ink); border: 2px solid var(--ink);
+  border-radius: 0; padding: .8rem 1.25rem; margin-top: 1.5rem; cursor: pointer; }
+.copy { color: var(--ink); background: var(--paper); padding: .5rem .8rem; margin-top: .75rem; font-size: .9rem; }
+.form button[disabled] { opacity: .55; cursor: progress; }
+.keys { max-width: var(--measure); margin: 0 0 2rem; padding: 0; list-style: none; }
+.keys li { border: 2px solid; padding: 1rem 1.25rem; margin: 0 0 1rem; }
+.keys .key { display: block; font: .95rem/1.4 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; user-select: all; margin-top: .35rem; }
+
+/* Flick's one accent (the purchase band and the favicon): its pink, deepened so paper text on it is 5.3:1. */
+:root { --accent: #c2185b; }
