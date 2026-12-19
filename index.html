@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="desk.css?v=2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body id="top">
@@ -37,6 +38,16 @@
     <h2 id="throw">Throw it.<br>It goes.</h2>
     <p class="lede">Drag a window by its title bar and let go mid-swing. It keeps going, slows as it goes, bumps softly off the edge of the screen and settles. Drag one window into another, and that one steps out of the way.</p>
   </div>
+  <figure class="desk">
+    <div class="desk-screen" role="img" aria-label="A window is flicked to the right: it glides, bumps off the screen's edge and settles. Flicked back, it comes to rest flush against the left edge.">
+      <div class="desk-win"></div>
+      <svg class="desk-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 L4 19 L8.5 15 L11.5 22 L14.5 20.7 L11.6 14 L17.5 14 Z"/></svg>
+    </div>
+    <figcaption class="desk-bar">
+      <p>Flick's own physics, at its Desk feel.</p>
+      <button type="button" class="desk-toggle" aria-pressed="false">Pause</button>
+    </figcaption>
+  </figure>
 </section>
 
 <section class="band" aria-labelledby="does">
@@ -47,8 +58,13 @@
     <div><dt>Catch</dt><dd>Click a gliding window to stop it where it is.</dd></div>
     <div><dt>Give way</dt><dd>Drag or throw a window into another and that one steps aside, the way you're going, and stays on screen.</dd></div>
     <div><dt>Across displays</dt><dd>Throw a window toward your other display and it carries on into it.</dd></div>
-    <div><dt>Weight</dt><dd>Light windows coast a long way; heavy ones stop soon after you let go.</dd></div>
-    <div><dt>Plays well with others</dt><dd>It leaves tiled windows to your tiler, leaves screen edges to macOS's own tiling, and only ever moves ordinary windows.</dd></div>
+    <div><dt>Feel</dt><dd>Ice, Desk or Felt: from a long slide with a spring off the edges, to a short coast and a soft stop. Or set your own.</dd></div>
+    <div><dt>Weight</dt><dd>Big windows are heavier and stop sooner; small ones coast further.</dd></div>
+    <div><dt>Magnetic edges</dt><dd>A throw that would stop just short of a screen edge, or another window's edge, glides on to rest flush against it.</dd></div>
+    <div><dt>Keep it going</dt><dd>Catch a gliding window and flick it on the same way, and it keeps its speed. Juggle one right across the screen.</dd></div>
+    <div><dt>Hide or fill</dt><dd>Flick a window down hard and it's minimized. Flick it up hard and it fills the screen; down again puts it back.</dd></div>
+    <div><dt>Trackpad</dt><dd>Hold Control and swipe two fingers: the window under the pointer follows, and is thrown when your fingers lift.</dd></div>
+    <div><dt>Plays well with others</dt><dd>It leaves tiled windows to your tiler (with Inlay, a flick hands the window over and Inlay takes it back where it lands), leaves screen edges to macOS's own tiling when that's on, and only ever moves ordinary windows.</dd></div>
   </dl>
 </section>
 
@@ -83,5 +99,6 @@
 </footer>
 <script src="ideas.js" defer></script>
 <script src="no-orphans.js" defer></script>
+<script src="desk.js?v=2" defer></script>
 </body>
 </html>

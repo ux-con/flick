@@ -1,0 +1,18 @@
+/* The desk (Flick's own, 2026-12-18): a window thrown across a little screen with Flick's physics (desk.js).
+   Kept out of style.css, which the family's builder writes. */
+.desk { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+.desk-screen { position: relative; aspect-ratio: 16 / 6.5; border: 2px solid var(--paper); overflow: hidden; }
+.desk-win { position: absolute; top: 18%; left: 0; width: 26%; height: 56%; border: 2px solid var(--paper); background: var(--ink);
+  will-change: transform; }
+.desk-win::before { content: ""; position: absolute; inset: 0 0 auto; height: 18%; border-bottom: 2px solid var(--paper); }
+.desk-win::after { content: ""; position: absolute; top: 5%; left: 4%; width: 21%; height: 8%;
+  background: radial-gradient(circle closest-side, var(--paper) 78%, transparent 86%) 0 50% / 33.34% 100% repeat-x; }
+.desk-hand { position: absolute; top: 0; left: 0; width: 1.4rem; height: 1.4rem; pointer-events: none; will-change: transform, opacity; }
+.desk-hand path { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.desk-bar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-top: 1rem; }
+.desk-bar p { margin: 0; opacity: .75; font-size: .95rem; }
+.desk-toggle { font: 800 .95rem/1 var(--body); color: var(--paper); background: none; border: 2px solid var(--paper);
+  border-radius: 0; padding: .7rem 1rem; cursor: pointer; }
+.desk-toggle:hover { text-decoration: underline; text-underline-offset: .22em; }
+.desk-toggle:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .desk-toggle { display: none; } }
