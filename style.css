@@ -2,7 +2,7 @@
    (industries-site/style.css, copied; keep them in step). The additions at the end are the
    software sites' own: one accent per site, plain lists, a callout, the framed app squares.
    Original header follows. */
-/* meaningless.industries: "Simply Bold" (Connor's style guide, 2026-12-06).
+/* meaningless.industries: "Simply Bold" (the designer's style guide, 2026-12-06).
    Warm paper and near-black ink, reversed for a deliberate change of section. Archivo Black for
    large statements, Archivo for everything else. A closed square with an empty center is the
    mark. Left-aligned on one common margin; one dominant element per section; the motto and the
@@ -29,7 +29,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Header: compact uppercase wordmark opposite plain navigation, one rule beneath. */
 header.site {
   display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
-  /* Sticky (Connor, 2026-12-06): the header stays at the top while the page scrolls under it, on
+  /* Sticky (2026-12-06): the header stays at the top while the page scrolls under it, on
      every page of every site. Full width so nothing shows beside it; the rule keeps to the margin. */
   position: sticky; top: 0; z-index: 20;
   margin: 0; padding: 1.5rem var(--margin);
@@ -142,7 +142,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .record .ledger.meta { margin-bottom: 2rem; }
 .record h1 { font-size: clamp(1.75rem, 6vw, 5.5rem); }   /* record titles are long: "Institutional" fits a phone */
 
-/* Something only Connor can fill in yet: visible, never hidden. */
+/* Something only the owner can fill in yet: visible, never hidden. */
 .todo { border: 1px dashed; padding: 0 .35em; }
 
 footer.site { margin: 0 var(--margin); padding: 1.5rem 0 2.5rem; border-top: 1px solid; font-size: .95rem; }
@@ -164,7 +164,7 @@ footer.site .links a { margin-right: 1.25rem; font-weight: 600; }
 /* The mark set beside its motto ("Empty with possibility."), not as a page's poster. */
 .mark-inline { margin: 0; width: clamp(6rem, 18vw, 12rem); }
 
-/* No orphans (Connor, 2026-12-06): a word never sits alone on the last line of a paragraph, list
+/* No orphans (2026-12-06): a word never sits alone on the last line of a paragraph, list
    item, caption, cell or heading. text-wrap: pretty for running text, balance for headings;
    no-orphans.js binds the last two words in every browser; pretty alone still leaves some. */
 p, li, dd, dt, figcaption, blockquote, td, th, label, .lede, .statement, .note, .tagline, .motto { text-wrap: pretty; }
@@ -174,7 +174,7 @@ h1, h2, h3, h4, .closing { text-wrap: balance; }
 /* Two-word names in a ledger never break around a status on a phone: the status drops below. */
 @media (max-width: 40rem) { .ledger > div { grid-template-columns: 1fr; } }
 
-/* Ideas (Connor, 2026-12-09: people leave the ideas they'd love us to make, research or consult on). Square edges;
+/* Ideas (2026-12-09: people leave the ideas they'd love us to make, research or consult on). Square edges;
    each choice is the mark, open until it's picked, then filled. Works on paper and in ink bands (currentColor). */
 :root { --ideas: 1; }
 .ideas { display: grid; gap: 1.75rem; max-width: 44rem; margin-top: clamp(1.5rem, 4vw, 2.5rem); position: relative; }
