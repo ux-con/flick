@@ -1,18 +1,41 @@
-/* The desk (Flick's own, 2026-12-18): a window thrown across a little screen with Flick's physics (desk.js).
+/* The desk (Flick's own): three windows to throw, with Flick's physics (desk.js).
    Kept out of style.css, which the family's builder writes. */
 .desk { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
-.desk-screen { position: relative; aspect-ratio: 16 / 6.5; border: 2px solid var(--paper); overflow: hidden; }
-.desk-win { position: absolute; top: 18%; left: 0; width: 26%; height: 56%; border: 2px solid var(--paper); background: var(--ink);
-  will-change: transform; }
-.desk-win::before { content: ""; position: absolute; inset: 0 0 auto; height: 18%; border-bottom: 2px solid var(--paper); }
-.desk-win::after { content: ""; position: absolute; top: 5%; left: 4%; width: 21%; height: 8%;
-  background: radial-gradient(circle closest-side, var(--paper) 78%, transparent 86%) 0 50% / 33.34% 100% repeat-x; }
-.desk-hand { position: absolute; top: 0; left: 0; width: 1.4rem; height: 1.4rem; pointer-events: none; will-change: transform, opacity; }
-.desk-hand path { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
-.desk-bar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-top: 1rem; }
-.desk-bar p { margin: 0; opacity: .75; font-size: .95rem; }
-.desk-toggle { font: 800 .95rem/1 var(--body); color: var(--paper); background: none; border: 2px solid var(--paper);
-  border-radius: 0; padding: .7rem 1rem; cursor: pointer; }
-.desk-toggle:hover { text-decoration: underline; text-underline-offset: .22em; }
-.desk-toggle:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .desk-toggle { display: none; } }
+.desk-screen { position: relative; height: clamp(24rem, 46vw, 38rem); max-height: 72svh; touch-action: none; border: 2px solid var(--paper); overflow: hidden; user-select: none; -webkit-user-select: none; }
+.desk-win { position: absolute; top: 0; left: 0; border: 2px solid var(--paper); background: var(--ink); cursor: grab; touch-action: none;
+  will-change: transform; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.desk-win:nth-of-type(1) { width: 44%; height: 54%; }
+.desk-win:nth-of-type(2) { width: 27%; height: 40%; }
+.desk-win:nth-of-type(3) { width: 19%; height: 28%; }
+.desk-bar { display: flex; align-items: center; gap: .4rem; height: 2.1rem; padding: 0 .7rem; border-bottom: 2px solid; font-weight: 800; font-size: .95rem; white-space: nowrap; overflow: hidden; pointer-events: none; }
+.desk-bar::before { content: ""; flex: none; width: 2.1rem; height: .6rem; margin-right: .3rem;
+  background: radial-gradient(circle closest-side, currentColor 78%, transparent 86%) 0 50% / 33.34% 100% repeat-x; }
+.desk-win p { margin: 0; padding: .8rem .9rem; font-size: .95rem; line-height: 1.35; pointer-events: none; }
+/* Held: the window turns over, and the spot under your finger shows. */
+.desk-win.held { background: var(--paper); color: var(--ink); border-color: var(--paper); cursor: grabbing; }
+.desk-win.held .desk-bar { border-color: var(--ink); }
+.desk-win.held::after { content: ""; position: absolute; left: var(--px); top: var(--py); width: 4.5rem; height: 4.5rem; margin: -2.25rem; border: 3px solid var(--ink); border-radius: 50%; opacity: .55; pointer-events: none; }
+/* The desk clips, and a window can rest flush against its edge: the ring sits inside. */
+.desk-win:focus-visible { outline: 3px solid currentColor; outline-offset: -9px; }
+.desk-hand { position: absolute; top: -1.4rem; left: -1.4rem; width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 3px solid var(--paper); background: rgba(245, 243, 235, .35); opacity: 0; pointer-events: none; }
+.desk-foot { margin-top: 1rem; }
+.desk-foot p { margin: 0 0 1rem; font-weight: 600; min-height: 1.55em; }
+.desk-keys { display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
+.desk-keys > div { display: flex; }
+.desk-keys button { font: 800 .95rem/1 var(--body); color: var(--paper); background: none; border: 2px solid var(--paper); border-radius: 0; padding: 0 1rem; min-height: 2.75rem; cursor: pointer; }
+.desk-keys button + button { margin-left: -2px; }
+.desk-keys button:hover { text-decoration: underline; text-underline-offset: .22em; }
+.desk-keys button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.desk-keys button:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; position: relative; z-index: 1; }
+@media (max-width: 45rem) {
+  .desk-screen { height: 30rem; }
+  .desk-win:nth-of-type(1) { width: 66%; height: 38%; }
+  .desk-win:nth-of-type(2) { width: 48%; height: 28%; }
+  .desk-win:nth-of-type(3) { width: 38%; height: 21%; }
+}
+
+/* Ways to touch it. */
+.touch { display: grid; gap: 2rem; margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
+.touch h3 { margin: 0 0 .5rem; font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1; letter-spacing: -.05em; }
+.touch p { margin: 0; }
+@media (min-width: 48rem) { .touch { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
