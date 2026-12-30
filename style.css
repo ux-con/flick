@@ -22,8 +22,11 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-.skip { position: absolute; left: -999px; top: .75rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; }
+/* The ring takes the color of the words around a control, not the control's own: a filled button's would vanish. */
+:root { --ring: var(--ink); }
+.band.ink, .band.accent { --ring: var(--paper); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
+.skip { position: absolute; left: -999px; top: .75rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; z-index: 30; }
 .skip:focus { left: var(--margin); }
 
 /* Header: compact uppercase wordmark opposite plain navigation, one rule beneath. */
@@ -192,7 +195,7 @@ h1, h2, h3, h4, .closing { text-wrap: balance; }
   display: block; width: 100%; font: inherit; color: inherit; background: transparent; border: 2px solid; border-radius: 0; padding: .75rem .85rem;
 }
 .ideas textarea { min-height: 10rem; resize: vertical; }
-.ideas ::placeholder { color: inherit; opacity: .5; }
+.ideas ::placeholder { color: inherit; opacity: .7; }
 .ideas .pair { display: grid; gap: 1.75rem; }
 @media (min-width: 40rem) { .ideas .pair { grid-template-columns: 1fr 1fr; } }
 .ideas button { justify-self: start; font: 800 1.05rem/1 var(--body); color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 0; padding: 1rem 1.4rem; cursor: pointer; }
